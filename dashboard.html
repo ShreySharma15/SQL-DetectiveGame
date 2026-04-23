@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Investigation Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/Logo.png">
+<style>
+
+.dashboard-header{
+text-align:center;
+margin-top:40px;
+}
+
+.stats{
+margin-top:10px;
+font-size:18px;
+}
+
+.stats span{
+color:#D4AF37;
+font-weight:bold;
+}
+
+/* Progress Bar */
+
+.progress-container{
+width:60%;
+margin:30px auto;
+background:#1E1E1E;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:15px;
+background:#8B0000;
+width:0%;
+transition:0.4s;
+}
+
+/* Round Timeline */
+
+.timeline{
+display:flex;
+justify-content:center;
+gap:40px;
+margin:30px 0;
+}
+
+.round{
+width:45px;
+height:45px;
+border-radius:50%;
+background:#1E1E1E;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+border:2px solid #444;
+}
+
+.round.active{
+background:#8B0000;
+border-color:#D4AF37;
+}
+
+.cards{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:50px;
+}
+
+.card-box{
+background:#1E1E1E;
+padding:40px;
+border-radius:10px;
+width:350px;
+text-align:center;
+}
+
+.card-box h3{
+margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="dashboard-header">
+
+<div class="dashboard-row">
+
+<h1 class="dashboard-title">Investigation Dashboard</h1>
+
+<div class="stats">
+
+<span>Team: <span class="value" id="teamName"></span></span>
+
+<span>Score: <span class="value" id="score"></span></span>
+
+<span>Round: <span class="value" id="round"></span></span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Progress Bar -->
+
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Round Timeline -->
+
+<div class="timeline">
+
+<div class="round-circle" id="round1">1</div>
+<div class="round-circle" id="round2">2</div>
+<div class="round-circle" id="round3">3</div>
+<div class="round-circle" id="round4">4</div>
+
+</div>
+
+<!-- Cards -->
+
+<div class="cards">
+
+<div class="card-box">
+
+<h3>Start Investigation</h3>
+<button onclick="startGame()">Play</button>
+
+</div>
+
+<div class="card-box">
+
+<h3>Leaderboard</h3>
+<button onclick="openLeaderboard()">View</button>
+
+</div>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

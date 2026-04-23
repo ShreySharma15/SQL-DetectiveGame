@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Leaderboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="assets/Logo.png">
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="logo">
+<img src="assets/Logo.png" class="site-logo">
+Leaderboard
+</div>
+
+</div>
+
+<div class="container">
+
+
+
+
+<div class="leaderboard-container">
+
+<!-- PODIUM -->
+<div class="podium">
+
+<div class="podium-item second">
+<div class="team-name" id="secondTeam"></div>
+<div class="score" id="secondScore"></div>
+<div class="podium-block">🥈</div>
+</div>
+
+<div class="podium-item first">
+<div class="team-name" id="firstTeam"></div>
+<div class="score" id="firstScore"></div>
+<div class="podium-block">🥇</div>
+</div>
+
+<div class="podium-item third">
+<div class="team-name" id="thirdTeam"></div>
+<div class="score" id="thirdScore"></div>
+<div class="podium-block">🥉</div>
+</div>
+
+</div>
+
+<!-- REST OF TABLE -->
+<div class="container">
+
+<table>
+
+<thead>
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Score</th>
+</tr>
+</thead>
+
+<tbody id="leaderboardTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script type="module" src="js/leaderboard.js"></script>
+
+</body>
+</html>
