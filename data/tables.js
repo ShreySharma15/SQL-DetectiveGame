@@ -19,6 +19,9 @@ export const accessLogs = [
 ];
 
 export const cameraLogs = [
- {camera_id:1, location:"artifact_room"},
- {camera_id:2, location:"hallway"}
+
+{camera_id:101, location:"lobby", status:"active"},
+{camera_id:102, location:"artifact_room", status:"active"},
+{camera_id:103, location:"storage", status:"offline"}
+
 ];

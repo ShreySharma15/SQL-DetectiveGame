@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8" />
-  <title>Golden Sun Investigation</title>
+<meta charset="UTF-8"/>
+<title>Golden Sun Investigation</title>
 
-  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css">
 
-  <!-- Monaco Editor -->
-  <script src="https://unpkg.com/monaco-editor@0.43.0/min/vs/loader.js"></script>
+<!-- Monaco -->
+<script src="https://unpkg.com/monaco-editor@0.43.0/min/vs/loader.js"></script>
 
-  <!-- SQL.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
-  <link rel="icon" type="image/png" href="assets/Logo.png">
+<!-- SQL.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+
+<link rel="icon" type="image/png" href="assets/Logo.png">
 </head>
 
 <body>
@@ -24,27 +25,36 @@ Golden Sun Investigation
 </div>
 
 <div class="game-stats">
-
 <span>Team: <span id="teamName"></span></span>
-
 <span>Score: <span id="score"></span></span>
-
 <span>Round: <span id="round"></span></span>
-
 </div>
 
 </div>
 
 <div class="game-layout">
 
-  <!-- CASE BRIEF -->
-  <div class="panel">
-    <h3>Case Brief</h3>
-    <p id="caseText"></p>
-  </div>
+<!-- CASE BRIEF -->
 
-  <!-- TABLE VIEW -->
- <div class="card">
+<div class="panel case-brief">
+
+<div class="case-header">
+
+<h3>Case Brief</h3>
+
+<button id="hintBtn" class="hint-btn" title="-5 points if you use hint">
+💡
+</button>
+
+</div>
+
+<p id="caseText"></p>
+
+</div>
+
+<!-- TABLE VIEW -->
+
+<div class="card">
 
 <h2>Database Tables</h2>
 
@@ -52,22 +62,25 @@ Golden Sun Investigation
 
 </div>
 
-  <!-- SQL EDITOR -->
-  <div class="panel">
-    <h3>SQL Query</h3>
+<!-- SQL EDITOR -->
 
-    <div id="editor"></div>
+<div class="panel">
 
-    <div class="query-buttons">
-      <button class="run-btn" onclick="runQuery()">Run Query</button>
-      <button class="submit-btn" onclick="submitQuery()">Submit Query</button>
-    </div>
+<h3>SQL Query</h3>
 
-  </div>
+<div id="editor"></div>
+
+<div class="query-buttons">
+<button class="run-btn" onclick="runQuery()">Run Query</button>
+<button class="submit-btn" onclick="submitQuery()">Submit Query</button>
+</div>
+
+</div>
 
 </div>
 
 <!-- RESULT PANEL -->
+
 <div class="result">
 
 <h3>Query Result</h3>
@@ -79,6 +92,44 @@ Golden Sun Investigation
 <button id="nextLevelBtn" class="next-btn" onclick="goToNextRound()" style="display:none;">
 Proceed →
 </button>
+
+</div>
+
+<!-- HINT POPUP -->
+
+<div id="hintModal" class="hint-modal">
+
+<div class="hint-content">
+
+<h3>💡 Hint</h3>
+
+<p id="hintText"></p>
+
+<button onclick="closeHint()">Close</button>
+
+</div>
+
+</div>
+
+<!-- VICTORY POPUP -->
+
+<div id="victoryPopup" class="hint-modal">
+
+<div class="hint-content">
+
+<h2>🎉 Congratulations Detectives!</h2>
+
+<p>You have successfully solved the Golden Sun Mystery.</p>
+
+<div style="margin-top:20px">
+
+<button onclick="window.location.href='dashboard.html'">
+Return to Dashboard
+</button>
+
+</div>
+
+</div>
 
 </div>
 

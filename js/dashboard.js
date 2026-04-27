@@ -1,40 +1,65 @@
-// Load team data
 window.onload = function(){
 
 const team = localStorage.getItem("teamName");
 const score = localStorage.getItem("score") || 0;
-const round = localStorage.getItem("round") || 1;
+let round = parseInt(localStorage.getItem("round")) || 0;
 
-// If first login
 if(!team){
-
 window.location.href = "login.html";
 return;
-
 }
 
 document.getElementById("teamName").innerText = team;
 document.getElementById("score").innerText = score;
-document.getElementById("round").innerText = round;
+
+/* show completed round */
+document.getElementById("round").innerText = round === 0 ? "-" : round;
+
+updateProgressBar();
+updateRounds();
+
+/* disable play button after game finished */
+
+if(round >= 4){
+const playBtn = document.getElementById("playBtn");
+if(playBtn){
+playBtn.disabled = true;
+playBtn.innerText = "Investigation Completed";
+}
+}
 
 };
 
-// Start investigation
+
+/* start game */
+
 function startGame(){
+
+let round = parseInt(localStorage.getItem("round")) || 0;
+
+if(round >= 4){
+return;
+}
 
 window.location.href = "game.html";
 
 }
 
-// Open leaderboard
+
+/* leaderboard */
+
 function openLeaderboard(){
 
 window.location.href = "leaderboard.html";
 
 }
+
+
+/* progress bar */
+
 function updateProgressBar(){
 
-let round=parseInt(localStorage.getItem("round")) || 1;
+let round=parseInt(localStorage.getItem("round")) || 0;
 
 if(round>4) round=4;
 
@@ -43,11 +68,13 @@ const percent=(round/4)*100;
 document.getElementById("progressBar").style.width=percent+"%";
 
 }
-updateProgressBar();
+
+
+/* round timeline */
 
 function updateRounds(){
 
-let round = parseInt(localStorage.getItem("round")) || 1;
+let round = parseInt(localStorage.getItem("round")) || 0;
 
 if(round > 4) round = 4;
 
@@ -68,4 +95,3 @@ circle.classList.remove("activeRound");
 }
 
 }
-updateRounds();

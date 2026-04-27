@@ -1,8 +1,11 @@
+/* ================= GENERAL ================= */
+
 body{
 margin:0;
 font-family:Montserrat;
 background:#0F0F0F;
 color:#F5F5F5;
+
 background-image:url("../assets/bg_rest.png");
 background-size:contain;
 background-position:center;
@@ -21,7 +24,7 @@ background:rgba(0,0,0,0.45);
 z-index:-1;
 }
 
-/* NAVBAR */
+/* ================= NAVBAR ================= */
 
 .navbar{
 background:#1E1E1E;
@@ -38,7 +41,13 @@ color:#D4AF37;
 font-size:22px;
 }
 
-/* GENERAL CONTAINERS */
+.site-logo{
+height:32px;
+vertical-align:middle;
+margin-right:8px;
+}
+
+/* ================= GENERAL CONTAINERS ================= */
 
 .container{
 padding:40px;
@@ -54,23 +63,94 @@ font-size:40px;
 color:#ccc;
 }
 
+/* ================= LOGIN CARD ================= */
+
 .card{
-background:#1E1E1E;
-padding:30px;
-border-radius:10px;
-max-width:400px;
+width:520px;
 margin:auto;
+padding:55px 65px;
+
+background:linear-gradient(
+145deg,
+rgba(40,40,40,0.96),
+rgba(20,20,20,0.96)
+);
+
+border-radius:18px;
+backdrop-filter:blur(8px);
+
+box-shadow:
+0 20px 50px rgba(0,0,0,0.75),
+0 0 0 1px rgba(255,255,255,0.05);
+
+position:relative;
 }
 
-input{
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
 width:100%;
-padding:10px;
-margin:10px 0;
-border:none;
-border-radius:6px;
+height:4px;
+
+background:linear-gradient(
+90deg,
+#D4AF37,
+#f7d774,
+#D4AF37
+);
+
+border-top-left-radius:18px;
+border-top-right-radius:18px;
 }
 
-/* BUTTON STYLE (UPDATED) */
+.card h2{
+font-family:'Cinzel',serif;
+font-size:34px;
+margin-bottom:35px;
+}
+
+/* ================= LOGIN FORM ================= */
+
+.login-form{
+display:flex;
+flex-direction:column;
+align-items:center;
+width:100%;
+}
+
+.form-label{
+width:85%;
+text-align:left;
+margin-top:18px;
+margin-bottom:6px;
+font-size:14px;
+color:#ddd;
+}
+
+.login-form input{
+width:85%;
+padding:13px 14px;
+border-radius:8px;
+border:none;
+background:#e3e3e3;
+font-size:14px;
+box-sizing:border-box;
+transition:all 0.25s ease;
+}
+
+.login-form input:focus{
+outline:none;
+background:white;
+box-shadow:0 0 0 2px #D4AF37;
+}
+
+.login-form button{
+margin-top:28px;
+}
+
+/* ================= BUTTON ================= */
 
 button{
 background:#8B0000;
@@ -93,7 +173,7 @@ box-shadow:0 0 2px #D8AB0B;
 transform:scale(1.05);
 }
 
-/* DASHBOARD */
+/* ================= DASHBOARD ================= */
 
 .dashboard{
 display:flex;
@@ -117,7 +197,7 @@ padding:20px 60px;
 }
 
 .dashboard-title{
-font-family:'Cinzel', serif;
+font-family:'Cinzel',serif;
 font-size:38px;
 font-weight:500;
 }
@@ -145,7 +225,7 @@ font-weight:600;
 color:#D4AF37;
 }
 
-/* GAME LAYOUT */
+/* ================= GAME LAYOUT ================= */
 
 .game-layout{
 display:grid;
@@ -154,7 +234,7 @@ gap:20px;
 padding:20px;
 }
 
-/* TABLES */
+/* ================= TABLES ================= */
 
 table{
 width:100%;
@@ -176,24 +256,12 @@ color:#D4AF37;
 margin-bottom:10px;
 }
 
-.table-block table{
-width:100%;
-border-collapse:collapse;
-}
-
-.table-block th,
-.table-block td{
-border:1px solid #444;
-padding:8px;
-text-align:center;
-}
-
 #tablesContainer{
 max-height:420px;
 overflow-y:auto;
 }
 
-/* EDITOR */
+/* ================= SQL EDITOR ================= */
 
 #editor{
 height:260px;
@@ -201,7 +269,7 @@ border:1px solid #444;
 margin-bottom:15px;
 }
 
-/* QUERY BUTTON GROUP */
+/* ================= QUERY BUTTONS ================= */
 
 .query-buttons{
 display:flex;
@@ -235,7 +303,7 @@ cursor:pointer;
 background:#e00000;
 }
 
-/* RESULTS */
+/* ================= RESULTS ================= */
 
 .result{
 margin:20px;
@@ -257,10 +325,6 @@ padding:8px;
 text-align:left;
 }
 
-.result th{
-background:#1E1E1E;
-}
-
 #feedbackMessage{
 margin-top:15px;
 font-size:18px;
@@ -275,7 +339,7 @@ color:#3fb950;
 color:#ff4d4d;
 }
 
-/* NEXT BUTTON */
+/* ================= NEXT BUTTON ================= */
 
 .next-btn{
 margin-top:15px;
@@ -292,7 +356,7 @@ font-weight:bold;
 background:#f5c542;
 }
 
-/* PODIUM */
+/* ================= LEADERBOARD ================= */
 
 .leaderboard-container{
 padding:40px;
@@ -320,7 +384,7 @@ font-size:32px;
 color:white;
 }
 
-/* 1st */
+/* podium colors */
 
 .first .podium-block{
 width:85px;
@@ -330,8 +394,6 @@ box-shadow:0 0 25px rgba(255,215,0,0.8);
 border:2px solid #FFD700;
 }
 
-/* 2nd */
-
 .second .podium-block{
 width:80px;
 height:155px;
@@ -339,8 +401,6 @@ background:linear-gradient(180deg,#E5E4E2,#A9A9A9);
 box-shadow:0 0 20px rgba(200,200,200,0.6);
 border:2px solid #ddd;
 }
-
-/* 3rd */
 
 .third .podium-block{
 width:75px;
@@ -355,7 +415,6 @@ color:white;
 font-weight:700;
 font-size:18px;
 margin-bottom:6px;
-text-shadow:0 0 10px rgba(255,255,255,0.4);
 }
 
 .score{
@@ -363,7 +422,7 @@ color:#D4AF37;
 font-weight:600;
 }
 
-/* ANIMATION */
+/* ================= ANIMATION ================= */
 
 @keyframes riseUp{
 0%{
@@ -376,23 +435,7 @@ opacity:1;
 }
 }
 
-/* LEADERBOARD TABLE */
-
-.container table{
-width:100%;
-border-collapse:collapse;
-margin-top:20px;
-}
-
-.container th,
-.container td{
-padding:12px;
-border-bottom:1px solid #444;
-text-align:center;
-color:white;
-}
-
-/* TIMELINE */
+/* ================= TIMELINE ================= */
 
 .timeline{
 display:flex;
@@ -422,24 +465,113 @@ border:2px solid #D4AF37;
 box-shadow:0 0 10px #D4AF37;
 }
 
-/* PROGRESS BAR */
-
-.activeRound{
-background:#D4AF37;
-color:#000;
-border:2px solid #D4AF37;
-box-shadow:0 0 10px rgba(212,175,55,0.8);
-}
+/* ================= PROGRESS BAR ================= */
 
 #progressBar{
 transition:width 0.6s ease;
 }
-.site-logo{
 
-height:32px;
+/* ================= RULES PAGE ================= */
 
-vertical-align:middle;
+.rules-container{
+max-width:1000px;
+margin:120px auto;
+padding:40px;
 
-margin-right:8px;
+background:rgba(0,0,0,0.65);
+border-radius:10px;
 
+border:1px solid rgba(216,171,11,0.3);
+
+box-shadow:
+0 0 25px rgba(0,0,0,0.8),
+0 0 10px rgba(216,171,11,0.15);
+
+color:white;
+}
+
+.rules-container h1{
+font-family:'Cinzel',serif;
+font-size:42px;
+margin-bottom:40px;
+text-align:center;
+}
+
+.rule-section{
+margin-bottom:35px;
+}
+
+.rule-section h2{
+color:#D8AB0B;
+margin-bottom:10px;
+font-family:'Cinzel',serif;
+}
+
+.rule-section li{
+margin-bottom:8px;
+}
+
+/* case opening animation */
+
+.case-open{
+opacity:0;
+transform:scale(0.9) translateY(40px);
+animation:caseOpen 0.9s ease forwards;
+}
+
+@keyframes caseOpen{
+0%{
+opacity:0;
+transform:scale(0.9) translateY(40px);
+}
+60%{
+opacity:1;
+transform:scale(1.02) translateY(0);
+}
+100%{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.case-brief{
+position:relative;
+}
+
+.case-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.hint-btn{
+background:none;
+border:none;
+font-size:22px;
+cursor:pointer;
+color:#866700;
+}
+
+.hint-btn:hover{
+transform:scale(1.2);
+}
+
+.hint-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.hint-content{
+background:#1E1E1E;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
 }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Rules | SQL Detective</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="icon" type="image/png" href="assets/Logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<div class="logo">
+<img src="assets/Logo.png" class="site-logo">
+SQL Detective
+</div>
+
+<div class="nav-buttons">
+
+<button onclick="location.href='leaderboard.html'">
+Leaderboard
+</button>
+
+<button onclick="location.href='index.html'">
+Home
+</button>
+
+<button onclick="location.href='login.html'" class="play-btn">
+Start Investigation
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- RULES PAGE CONTENT -->
+
+<div class="rules-container case-open">
+
+<h1>How to Play</h1>
+
+
+<!-- CASE STORY (TYPEWRITER) -->
+
+<div class="rule-section">
+
+<h2 id="caseTitle"></h2>
+
+<p id="caseStory"></p>
+
+</div>
+
+
+<div class="rule-section">
+
+<h2>Game Objective</h2>
+
+<ul>
+
+<li>Investigate the museum database tables.</li>
+
+<li>Write SQL queries to analyze the evidence.</li>
+
+<li>Identify suspicious activities and suspects.</li>
+
+<li>Correct answers unlock the next investigation round.</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="rule-section">
+
+<h2>Game Structure</h2>
+
+<ul>
+
+<li>The game contains <b>4 investigation rounds</b>.</li>
+
+<li>Each round reveals new tables and clues.</li>
+
+<li>You must analyze the data using SQL queries.</li>
+
+<li>Submit the correct result to proceed.</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="rule-section">
+
+<h2>Scoring System</h2>
+
+<ul>
+
+<li>Each correct round gives points.</li>
+
+<li>Rounds give increasing points:</li>
+
+<ul>
+<li>Round 1 → 10 points</li>
+<li>Round 2 → 20 points</li>
+<li>Round 3 → 30 points</li>
+<li>Round 4 → 40 points</li>
+</ul>
+
+<li>If two teams have the same score, the team who solved earlier ranks higher.</li>
+<li>Teams can use one hint per round, but each hint deducts 5 points from their total score.</li>
+</ul>
+
+</div>
+
+
+
+<div class="rule-section">
+
+<h2>Tips for Detectives</h2>
+
+<ul>
+
+<li>Carefully examine the database tables.</li>
+
+<li>Use SQL clauses like <b>WHERE</b>, <b>JOIN</b>, and <b>GROUP BY</b>.</li>
+
+<li>Think logically and eliminate suspects.</li>
+
+<li>Every query reveals a clue.</li>
+
+</ul>
+
+</div>
+
+
+
+<div style="text-align:center;margin-top:40px;">
+
+<button onclick="location.href='login.html'" class="start-btn">
+
+Start Investigation
+
+</button>
+
+</div>
+
+
+</div>
+
+
+
+<!-- TYPEWRITER EFFECT -->
+
+<script>
+
+const titleText = "Case File #001 — The Golden Sun Idol Theft";
+
+const storyText =
+"A priceless artifact called the Golden Sun Idol has been stolen from the Royal Museum. Security cameras malfunctioned during the incident, but the museum's database logs remain intact. Your mission is to analyze the data using SQL queries and uncover the truth behind the crime.";
+
+let titleIndex = 0;
+let storyIndex = 0;
+
+function typeTitle(){
+
+if(titleIndex < titleText.length){
+
+document.getElementById("caseTitle").innerHTML += titleText.charAt(titleIndex);
+
+titleIndex++;
+
+setTimeout(typeTitle,40);
+
+}
+
+else{
+
+setTimeout(typeStory,300);
+
+}
+
+}
+
+function typeStory(){
+
+if(storyIndex < storyText.length){
+
+document.getElementById("caseStory").innerHTML += storyText.charAt(storyIndex);
+
+storyIndex++;
+
+setTimeout(typeStory,15);
+
+}
+
+}
+
+window.onload = typeTitle;
+
+</script>
+
+
+</body>
+
+</html>
