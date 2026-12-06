@@ -80,21 +80,27 @@ SQL-DetectiveGame
 
 ## 🚀 How to Run
 
-1. Clone the repository
+```sh
+git clone https://github.com/ShreySharma15/SQL-DetectiveGame.git
+cd SQL-DetectiveGame
+python -m http.server 5500 --bind 127.0.0.1
+```
 
+Open `http://127.0.0.1:5500/index.html`. Python 3 is only a convenient static
+server; a trusted equivalent static server also works. Do not open pages via
+`file://`, because the game uses browser modules and WASM assets.
 
-git clone https://github.com/YOUR_USERNAME/sql-detective-game.git
+SQL runs in the browser using sql.js/WASM; Firebase persists team/leaderboard
+data. Browser imports load Firebase, sql.js and Monaco from external CDNs, so
+internet access is required for those assets. `npm install` is not required to
+serve these committed pages; package dependencies and CDN versions have not
+been reconciled or upgraded in this cleanup. `npm test` is a failing placeholder,
+not an available test suite.
 
-
-2. Open the project in VS Code
-
-3. Run with Live Server
-
-4. Open in browser
-
-
-http://localhost:5500/index.html
-
+The committed Firebase web configuration points to an existing project. Use a
+separately configured test project with reviewed rules before testing team or
+leaderboard writes. No live database permissions/settings were changed. Team
+registration is not a verified identity/authentication system.
 
 ---
 

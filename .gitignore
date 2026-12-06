@@ -17,3 +17,11 @@ Thumbs.db
 
 # Environment files
 .env
+
+# Local environment variants and test/cache output
+.env.*
+!.env.example
+coverage/
+playwright-report/
+test-results/
+.cache/
