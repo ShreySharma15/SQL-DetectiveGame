@@ -1,133 +1,54 @@
-# 🕵️ SQL Detective Game
+![SQL Detective original project banner](docs/assets/banner.svg)
 
-An interactive SQL investigation game where players solve a museum theft by writing SQL queries and analyzing database tables.
+# SQL Detective
 
-Players act as detectives and progress through multiple rounds by identifying suspects using SQL.
+Investigate a museum theft by querying visitor, staff, access and camera records through four browser-based SQL rounds.
 
----
+![JavaScript](docs/assets/badges/javascript.svg) ![HTML](docs/assets/badges/html5.svg) ![Firestore](docs/assets/badges/firebase.svg)
 
-## 🎮 Game Concept
+### [Open the investigation →](https://sql-detective-game.vercel.app)
 
-A priceless artifact called the **Golden Sun Idol** has been stolen from the Royal Museum.
+*Public page returned HTTP 200 on 4 December 2026; application actions were not tested.*
 
-Security cameras failed, but the **database logs remain intact**.
+![Genuine SQL Detective investigation introduction](docs/assets/investigation-home.png)
 
-Teams must investigate:
+*Unchanged local introduction captured with external requests blocked; this is not a gameplay-round capture.*
 
-- Visitor records
-- Staff access logs
-- Camera logs
+## The investigation
 
-Using SQL queries to identify the culprit.
+Use case briefs, inspect tables, write SQL in Monaco and compare returned results to each round's expected answer. Hints deduct points once per round; successful rounds update local progress and write a score to Firestore. The source includes a victory popup and a leaderboard. Team registration collects a name/email; it does not establish verified authentication.
 
----
+![SQL Detective source-based architecture](docs/assets/architecture.svg)
 
-## 🧩 Game Features
+*Diagram reflects the current source, not proposed production infrastructure.*
 
-- 4 investigation rounds
-- SQL query execution system
-- Dynamic case briefs
-- Score tracking
-- Real-time leaderboard (Firebase)
-- Podium style ranking display
-- Progress timeline
-- Team login system
+## Run the committed pages
 
----
+```sh
+git clone https://github.com/ShreySharma15/SQL-DetectiveGame.git
+cd SQL-DetectiveGame
+python -m http.server 5500 --bind 127.0.0.1
+```
 
-## 🛠 Tech Stack
+Open `http://127.0.0.1:5500/index.html`. Do not open module/WASM pages via `file://`. Python 3 is only the static server; npm installation is not required for these committed pages. Browser imports fetch Firebase, sql.js/WASM and Monaco from CDNs, so a normal gameplay session needs those runtime resources.
 
-Frontend
-- HTML
-- CSS
-- JavaScript
+## What runs where
 
-Backend / Database
-- Firebase Firestore
+| Source | Responsibility |
+|---|---|
+| `data/tables.js` | Investigation tables |
+| `js/game.js` | Round briefs, Monaco, browser SQL, hints, answer checks and score updates |
+| `js/login.js` | Team registration |
+| `js/leaderboard.js` | Firestore-backed rankings |
+| `game.html`, `dashboard.html`, `rules.html` | Game, progression and instructions |
 
-Tools
-- VS Code
-- GitHub
+SQL executes inside the browser's sql.js database. Firestore stores team/leaderboard information; it is not the SQL query backend. npm dependencies and browser CDN versions differ and were not reconciled. `npm test` is an explicitly failing placeholder, not a test suite.
 
----
+## Trust and demonstration limits
 
-## 📂 Project Structure
-SQL-DetectiveGame
-│
-├── assets
-│ └── images, backgrounds, logo
-│
-├── css
-│ └── style.css
-│
-├── data
-│ └── tables.js
-│
-├── js
-│ ├── dashboard.js
-│ ├── game.js
-│ ├── leaderboard.js
-│ ├── login.js
-│ └── firebase-config.js
-│
-├── dashboard.html
-├── game.html
-├── index.html
-├── leaderboard.html
-├── login.html
-
----
-
-## 🚀 How to Run
-
-1. Clone the repository
+Use a separately configured test project with reviewed Firestore rules before testing registration or score writes. The configured Firebase project is live; frontend checks cannot establish leaderboard integrity or server authorization. No live registration, leaderboard write or database-rule probe was performed. A genuine gameplay capture was deferred because it requires the CDN/provider-backed runtime; only the static introduction is shown. No dependencies, hosting configuration or game behavior were changed.
 
 
-git clone https://github.com/YOUR_USERNAME/sql-detective-game.git
+## Attribution and verification
 
-
-2. Open the project in VS Code
-
-3. Run with Live Server
-
-4. Open in browser
-
-
-http://localhost:5500/index.html
-
-
----
-
-## 👥 Team Login
-
-Teams register using:
-
-- Team Name
-- Email
-
-Duplicate names and emails are prevented.
-
----
-
-## 🏆 Leaderboard
-
-Leaderboard ranking is determined by:
-
-1. Highest score
-2. If scores are equal → team that solved first ranks higher
-
----
-
-## 📌 Future Improvements
-
-- Timer for each round
-- More SQL challenges
-- Admin dashboard
-- More investigation cases
-
----
-
-## 👨‍💻 Author
-
-Shrey Sharma  
-SRM University KTR
+Original author credit: Shrey Sharma. Application source, dependencies, existing assets and licensing are preserved. No new build, model training, dependency installation or provider/database test is claimed by this documentation refresh. [Technology icon notices](docs/assets/badges/THIRD_PARTY_NOTICES.md). No project software licence was added.
